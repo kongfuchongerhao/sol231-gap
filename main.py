@@ -105,7 +105,7 @@ def on_batch(state, batch):
             continue
         track = tracks.setdefault(sym, Track())
         track.push(int(bar["c"]) / (10 ** meta["price_scale"]))
-    if state.warming_up():
+    if state.warming_up:
         return []
 
     equity = max(state.equity, 1)
